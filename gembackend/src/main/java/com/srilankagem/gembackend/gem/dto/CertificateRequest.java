@@ -6,32 +6,26 @@ import lombok.*;
 
 import java.time.LocalDate;
 
-@Getter
-@Setter
+@Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class CertificateRequest {
 
-    @NotBlank(message= "Certificate Number is required")
+    @NotBlank(message = "Certificate number is required")
     private String certificateNumber;
 
-    @NotNull(message= "Gem Id is required")
+    @NotNull(message = "Gem ID is required")
     private Long gemId;
 
-    @NotBlank(message= "Issued by is required")
+    @NotBlank(message = "issued by required")
     private String issuedBy;
 
-    @NotNull(message = "Issued Date is required")
-    private LocalDate issuedDate;
+    @NotNull(message = "Issued date is required")
+    private LocalDate issueDate;
 
-    @NotNull(message = "Expiry Date is required")
+    @NotNull(message = "Expiry date is required")
     private LocalDate expiryDate;
 
     private String remarks;
-
-
-
-
-
 }

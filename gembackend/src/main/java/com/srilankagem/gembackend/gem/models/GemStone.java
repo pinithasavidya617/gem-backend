@@ -5,12 +5,14 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "gemstones")
 @Getter
 @Setter
-@NoArgsConstructor //creates public GemStone() {}
+@NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class GemStone {
@@ -30,10 +32,9 @@ public class GemStone {
     private String color;
 
     @Column(nullable = false)
-    private BigDecimal caratWeight; //We use BigDecimal to avoid rounding issues in double
-    //BigDecimal gives precision to our decimal values
+    private BigDecimal caratWeight;
 
-    @OneToOne(mappedBy = "gemStone", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "gemStone" , cascade = CascadeType.ALL , fetch = FetchType.LAZY)
     private Certificate certificate;
 
     @Column(nullable = false)
@@ -43,6 +44,14 @@ public class GemStone {
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private GemTreatment treatment;
+
+    @ManyToMany
+    @JoinTable(
+            name = "gemstone_tags",
+            joinColumns = @JoinColumn(name = "gemstone_id"),
+            inverseJoinColumns = @JoinColumn(name = "tag_id")
+    )
+    private Set<Tag> tags = new HashSet<>();
 
     @Column
     private BigDecimal pricePerCarat;
@@ -67,12 +76,12 @@ public class GemStone {
     @Column
     private LocalDateTime updatedAt;
 
-    @PrePersist //Runs automatically BEFORE first database insert.
+    @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();
     }
 
-    @PreUpdate //Runs automatically BEFORE update.
+    @PreUpdate
     protected void onUpdate() {
         this.updatedAt = LocalDateTime.now();
     }
