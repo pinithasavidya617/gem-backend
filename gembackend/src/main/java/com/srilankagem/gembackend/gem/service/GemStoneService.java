@@ -45,7 +45,7 @@ public class GemStoneService {
     }
 
     public GemStoneResponse addTagToGemStone(Long gemId , Long tagId) {
-        GemStone gemStone = gemStoneRepo.findById(tagId).orElseThrow(()
+        GemStone gemStone = gemStoneRepo.findById(gemId).orElseThrow(()
                 -> new ResourceNotFoundException(gemId.toString(),"resource not found"));
 
         Tag tag = tagService.getTagEntityById(tagId);
@@ -53,7 +53,7 @@ public class GemStoneService {
         return toResponse(gemStoneRepo.save(gemStone));
     }
 
-    public GemStoneResponse getGemShoneById(Long id) throws ResourceNotFoundException {
+    public GemStoneResponse getGemStoneById(Long id) throws ResourceNotFoundException {
         return toResponse(gemStoneRepo.findById(id).orElseThrow(
                 () -> new ResourceNotFoundException("Gem" , id.toString())
         ));
